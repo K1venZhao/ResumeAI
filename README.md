@@ -1,34 +1,17 @@
 # ResumeAI — 多 Agent 智能简历优化系统
 
-基于 **智谱大模型 + FastAPI + ChromaDB** 的智能简历优化系统，集成 JD 知识库 RAG 匹配、三 Agent 流水线、ATS 分析报告导出。
+基于 **智谱大模型 + ChromaDB + BGE 嵌入** 的智能简历优化系统——上传简历和 JD，自动匹配岗位、多 Agent 优化、输出 .docx 简历 + ATS 报告。
 
-> 本项目基于 [jamesjav/Opti-Resume](https://github.com/jamesjav/Opti-Resume) 二次开发，感谢原作者的开源贡献。
-
-## 与原项目的区别
-
-### 原项目自带能力（保留）
+## 功能
 
 | 功能 | 说明 |
 |------|------|
-| 简历文本优化 | 上传 PDF 简历 → LLM 优化措辞、突出量化成果 |
-| ATS 匹配度评分 | 简历 + JD → 匹配度打分 + 改进建议 |
-| 要点量化改写 | 弱要点 → 强动词 + 量化成果（XYZ 公式） |
-| 技能关键词提取 | 从 JD 中提取并分类技术栈 |
-| 量化指标建议 | 为要点描述生成 5 个可量化指标 |
-| 求职信生成 | 简历 + JD → 自动生成个性化求职信 |
-| PDF 简历提取/导出 | PyPDF2 提取 + reportlab 中文 PDF 生成 |
-
-### 二次开发新增功能
-
-| 功能 | 说明 |
-|------|------|
-| **智谱大模型替换** | 将 OpenAI 硬编码替换为智谱 GLM-4-Flash，通过 OpenAI 兼容接口调用 |
-| **FastAPI 后端化** | 剥离 Streamlit 前端，全部功能封装为 RESTful API |
-| **JD 知识库 RAG** | 基于 ChromaDB + BGE 嵌入模型，批量存入 JD，自动匹配最适配岗位 |
-| **多 Agent 流水线** | JD 解析 Agent → 简历优化 Agent → 真实性校验 Agent，禁止编造经历 |
-| **docx 导出** | 优化后简历 + ATS 分析报告以 .docx 格式导出 |
-| **Agent 循环限制** | max_turns=5 防止 Function Call 无限循环 |
-| **统一密钥管理** | 所有密钥集中到 config.py，加入 .gitignore |
+| 简历优化 | 上传 PDF → LLM 优化措辞、突出量化成果 |
+| JD 岗位匹配 | ChromaDB + BGE 向量检索，自动匹配最适合你的 JD |
+| ATS 评分 | 简历 vs JD → 匹配度打分 + 关键词缺失提醒 |
+| 多 Agent 优化 | JD 解析 → 简历改写 → 真实性校验，防止 AI 编造经历 |
+| 求职信生成 | 根据简历 + JD 自动生成个性化求职信 |
+| 文档导出 | 优化简历（.docx）+ ATS 分析报告（.docx） |
 
 ## 项目背景
 
@@ -127,7 +110,6 @@ FastAPI 版本正在开发中。
 ## 注意事项
 
 - **config.py 包含密钥，已加入 .gitignore，请勿上传到 GitHub！**
-- **原项目地址：https://github.com/jamesjav/Opti-Resume（MIT 协议）**
 - **智谱 GLM-4-Flash 有免费额度，建议关注消耗**
 
 ## 作者
@@ -135,3 +117,7 @@ FastAPI 版本正在开发中。
 - **Kiven Zhao** — [GitHub](https://github.com/K1venZhao)
 - 求职方向：Agent 开发工程师 / 大模型应用开发
 - 联系邮箱：yun91504484917@163.com
+
+---
+
+*本项目 Prompt 模板和 Streamlit 原型基于 [Opti-Resume](https://github.com/jamesjav/Opti-Resume)（MIT）*
