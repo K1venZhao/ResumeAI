@@ -1,0 +1,48 @@
+# 虚拟环境
+venv/
+.venv/
+env/
+.env/
+
+# 密钥文件
+config.py
+.env
+
+# 向量数据库
+chroma_db/
+
+# BGE 嵌入模型
+model/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# 产物目录
+Artifacts/
+outputs/
+
+# 知识库文件
+docs/jd/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统文件
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# 日志
+*.log
+logs/
+
+# 分发
+dist/
+build/
+*.egg-info/

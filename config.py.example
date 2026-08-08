@@ -1,0 +1,17 @@
+# 智谱 LLM API Key（从 https://open.bigmodel.cn/ 获取）
+ZHIPU_API_KEY = "你的API Key"
+
+# ChromaDB 持久化路径
+CHROMA_DB_PATH = "./chroma_db"
+
+# BGE 嵌入模型路径
+BGE_MODEL_PATH = "./model/bge-base-zh-v1.5"
+
+# 智谱 API 地址（OpenAI 兼容接口）
+ZHIPU_BASE_URL = "https://open.bigmodel.cn/api/paas/v4"
+
+# 模型名称
+ZHIPU_MODEL = "glm-4-flash"
+
+# Agent 最大循环次数
+MAX_AGENT_TURNS = 5
